@@ -19,7 +19,7 @@ We combined Bart Torvik's daily team ratings with ESPN game results and box scor
 
 | Source | URL | Pulled | Notes |
 |--------|-----|--------|-------|
-| Bart Torvik team ratings (CSV) | https://barttorvik.com/2027_team_results.csv | Snapshots dated 2026-12-14 and 2026-12-15 | One dated file per day, saved as `torvik_YYYY-MM-DD.csv`; every snapshot is loaded into the `ratings` table. All Division I teams are kept, so opponents have ratings too. |
+| Bart Torvik team ratings (CSV) | https://barttorvik.com/2027_team_results.csv | Daily snapshots beginning December 14, 2026 | Team ratings, adjusted efficiency, tempo and strength of schedule. |
 | ESPN scoreboard (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=2&dates=YYYYMMDD&limit=200 | 2026-12-14, covering every date from 2026-11-01 to 2026-12-14 | `groups=2` limits it to games involving an ACC team |
 | ESPN game summary (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=GAME_ID | 2026-12-14, one per finished game (204 games) | Team and player box scores |
 
