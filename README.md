@@ -72,4 +72,4 @@ Our answers to the five reflection questions are in **Section 7 of `Capstone.ipy
 
 ## Presentation
 
-Recorded presentation (8 minutes or less): _link to be added_
+Recorded presentation (8 minutes or less): https://drive.google.com/file/d/1bQ0NLy91DPmVQpt6MFS0C-ttWdfQaHGc/view?usp=sharing
