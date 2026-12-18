@@ -13,15 +13,15 @@ Which ACC men's basketball teams are as good as their records, and which ones ha
 
 ## Summary
 
-We combined Bart Torvik's daily team ratings with ESPN game results and box scores in a SQLite database, answered six questions with SQL, and published the results as a web API. Comparing records with schedule strength and adjusted efficiency separates teams whose records look alike: Virginia (11–1) pairs its record with an above-median schedule and the second-best efficiency margin in the conference (27.22, just behind Duke's 27.27), while Syracuse (9–2) played the weakest schedule in the ACC (average opponent Barthag 0.394) and its raw efficiency margin of 27.5 falls to 14.4 once Torvik adjusts for opponents. Louisville (8–4) faced the hardest schedule (0.688) and is rated far better than its record. The full answers, with the number of games each rests on, are in Section 4 of the notebook.
+We combined Bart Torvik's daily team ratings with ESPN game results and box scores in a SQLite database, answered six questions with SQL, and published the results as a web API. Comparing records with schedule strength and adjusted efficiency separates teams whose records look alike: Virginia (11–1) pairs its record with an above-median schedule and the best efficiency margin in the conference (27.22, just ahead of Duke's 27.18), while Syracuse (9–2) played the weakest schedule in the ACC (average opponent Barthag 0.396) and its raw efficiency margin of 27.5 falls to 14.5 once Torvik adjusts for opponents. Louisville (8–4) faced the hardest schedule (0.688) and is rated far better than its record. The full answers, with the number of games each rests on, are in Section 4 of the notebook.
 
 ## Data sources
 
 | Source | URL | Pulled | Notes |
 |--------|-----|--------|-------|
-| Bart Torvik team ratings (CSV) | https://barttorvik.com/2027_team_results.csv | Snapshots dated 2026-11-18 through 2026-12-17 (12 dates) | Team ratings, adjusted efficiency, tempo and strength of schedule. |
-| ESPN scoreboard (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=2&dates=YYYYMMDD&limit=200 | Pulled on each pipeline run; the current database covers every date from 2026-11-01 to 2026-12-16 | `groups=2` limits it to games involving an ACC team |
-| ESPN game summary (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=GAME_ID | Pulled on each pipeline run, one per finished game (214 games in the current database) | Team and player box scores |
+| Bart Torvik team ratings (CSV) | https://barttorvik.com/2027_team_results.csv | Snapshots dated 2026-11-18 through 2026-12-18 (13 dates) | Team ratings, adjusted efficiency, tempo and strength of schedule. |
+| ESPN scoreboard (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=2&dates=YYYYMMDD&limit=200 | Pulled on each pipeline run; the current database covers every date from 2026-11-01 to 2026-12-17 | `groups=2` limits it to games involving an ACC team |
+| ESPN game summary (JSON) | https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=GAME_ID | Pulled on each pipeline run, one per finished game (215 games in the current database) | Team and player box scores |
 
 Raw ESPN responses are saved under `raw/` and read from there on later runs. `raw/` is left out of the repository because the notebook rebuilds it from the sources.
 
@@ -35,14 +35,14 @@ Libraries: `pandas`, `requests`, `matplotlib`, and `sqlite3` from the standard l
 
 ## Database (`acc.db`)
 
-| Table | One row per | Primary key | Rows (Dec 17 run) |
+| Table | One row per | Primary key | Rows (Dec 18 run) |
 |-------|-------------|-------------|------|
-| `teams` | team in our games, with ESPN id, ESPN name, Torvik name, and ACC flag | `team_id` | 170 |
-| `team_crosswalk` | ESPN or Torvik spelling of a team name | `source, source_name` | 339 |
-| `ratings` | team per Torvik snapshot date | `team, snapshot_date` | 4,380 |
-| `games` | finished game, with Eastern date, UTC start, teams, scores, neutral site | `game_id` | 214 |
-| `team_games` | team per game, with margin, box score totals, and estimated possessions | `game_id, team_id` | 428 |
-| `player_games` | player per game | `game_id, player_id` | 4,644 |
+| `teams` | team in our games, with ESPN id, ESPN name, Torvik name, and ACC flag | `team_id` | 171 |
+| `team_crosswalk` | ESPN or Torvik spelling of a team name | `source, source_name` | 341 |
+| `ratings` | team per Torvik snapshot date | `team, snapshot_date` | 4,745 |
+| `games` | finished game, with Eastern date, UTC start, teams, scores, neutral site | `game_id` | 215 |
+| `team_games` | team per game, with margin, box score totals, and estimated possessions | `game_id, team_id` | 430 |
+| `player_games` | player per game | `game_id, player_id` | 4,665 |
 
 Every table is loaded with `INSERT OR REPLACE`, and the notebook shows that loading twice leaves every row count unchanged.
 
